@@ -35,7 +35,6 @@ const EXPIRATION_OPTIONS: { value: ExpirationOption; label: string }[] = [
   { value: "24h", label: "24 horas" },
   { value: "7d", label: "7 días" },
   { value: "30d", label: "30 días" },
-  { value: "never", label: "Sin expiración" },
 ];
 
 const CODE_LANGUAGES = [
