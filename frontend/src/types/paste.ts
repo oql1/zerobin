@@ -14,8 +14,7 @@ export type ExpirationOption =
   | "1h"
   | "24h"
   | "7d"
-  | "30d"
-  | "never";
+  | "30d";
 
 /**
  * Plaintext payload structure — ONLY ever exists in browser memory.

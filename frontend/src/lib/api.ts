@@ -13,16 +13,15 @@ export function isRemoteApiConfigured(): boolean {
   return Boolean(API_BASE_URL);
 }
 
-export function computeExpiresAt(option: ExpirationOption): string | null {
+export function computeExpiresAt(option: ExpirationOption): string {
   const now = Date.now();
-  const durations: Record<Exclude<ExpirationOption, "never">, number> = {
+  const durations: Record<ExpirationOption, number> = {
     "10m": 10 * 60 * 1000,
     "1h": 60 * 60 * 1000,
     "24h": 24 * 60 * 60 * 1000,
     "7d": 7 * 24 * 60 * 60 * 1000,
     "30d": 30 * 24 * 60 * 60 * 1000,
   };
-  if (option === "never") return null;
   return new Date(now + durations[option]).toISOString();
 }
 
