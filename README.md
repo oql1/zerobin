@@ -4,8 +4,8 @@ ZeroBin comparte notas Markdown, texto y fragmentos de código mediante enlaces 
 
 ## Enlaces publicados
 
-- **Frontend:** _Pendiente de despliegue_ (configurar tras publicar en Vercel)
-- **API:** _Pendiente de despliegue_ (configurar tras publicar en Vercel)
+- **Frontend:** [https://zerobin-nine.vercel.app/](https://zerobin-nine.vercel.app/)
+- **API:** [https://zerobin-api.vercel.app/](https://zerobin-api.vercel.app/)
 
 ## Desarrollo local
 
