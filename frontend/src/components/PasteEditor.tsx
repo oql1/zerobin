@@ -75,6 +75,23 @@ export function PasteEditor() {
   const [isDragging, setIsDragging] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
+  const resetForm = () => {
+    setTitle("");
+    setContent("");
+    setFormat("markdown");
+    setLanguage("typescript");
+    setExpiration("24h");
+    setBurnAfterReading(false);
+    setPassword("");
+    setShowPassword(false);
+    setEditorTab("write");
+    setFiles([]);
+    setError(null);
+    if (fileInput.current) {
+      fileInput.current.value = "";
+    }
+  };
+
   const addFiles = (incoming: File[]) => {
     if (submitting.current || incoming.length === 0) return;
     const selected = [...files, ...incoming];
@@ -154,6 +171,7 @@ export function PasteEditor() {
         await deletePaste(envelope.id, encrypted.urlKey).catch(() => {});
         throw new Error("No se pudo abrir el paste. Comprueba que el almacenamiento del navegador esté habilitado.");
       }
+      resetForm();
       router.replace(`/p/${envelope.id}#${encrypted.urlKey}`);
     } catch (err) {
       setError(
